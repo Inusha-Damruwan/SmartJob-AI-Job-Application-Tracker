@@ -1,44 +1,41 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-
-# Compiled output
-/dist
-/tmp
-/out-tsc
-/bazel-out
-
-# Node
+# ===============================
+# Frontend (Angular)
+# ===============================
 /node_modules
-npm-debug.log
-yarn-error.log
+/dist
+.angular/cache
 
-# IDEs and editors
+# ===============================
+# Backend (Spring Boot)
+# ===============================
+smartjob-backend/target/
+smartjob-backend/*.log
+smartjob-backend/logs/
+
+# ===============================
+# Logs (global)
+# ===============================
+*.log
+
+# ===============================
+# Environment
+# ===============================
+.env
+
+# ===============================
+# IDE
+# ===============================
+.vscode/
 .idea/
-.project
-.classpath
-.c9/
-*.launch
-.settings/
-*.sublime-workspace
+*.iml
 
-# Visual Studio Code
-.vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-!.vscode/extensions.json
-!.vscode/mcp.json
-.history/*
-
-# Miscellaneous
-/.angular/cache
-.sass-cache/
-/connect.lock
-/coverage
-/libpeerconnection.log
-testem.log
-/typings
-__screenshots__/
-
-# System files
+# ===============================
+# OS
+# ===============================
 .DS_Store
 Thumbs.db
+
+# ===============================
+# Optional (your case)
+# ===============================
+smartjob-backend/.github/java-upgrade/

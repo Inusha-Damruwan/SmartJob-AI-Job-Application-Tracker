@@ -1,0 +1,68 @@
+<section class="profile-page">
+  <div class="background-blob blob-one" aria-hidden="true"></div>
+  <div class="background-blob blob-two" aria-hidden="true"></div>
+
+  <div class="profile-shell">
+    <header class="profile-header">
+      <span class="header-accent" aria-hidden="true"></span>
+      <p class="eyebrow">PERSONAL SETTINGS</p>
+      <h2>Profile</h2>
+      <p class="subtitle">Manage your personal details, skills, and writing preferences.</p>
+    </header>
+
+    <form class="profile-form" [formGroup]="profileForm" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid two-col">
+        <div class="field field-card wash-indigo">
+          <label>Full Name</label>
+          <input formControlName="fullName" />
+          <small class="error" *ngIf="f['fullName'].touched && f['fullName'].invalid">
+            Full Name is required.
+          </small>
+        </div>
+
+        <div class="field field-card wash-blue">
+          <label>Email</label>
+          <input formControlName="email" />
+          <small class="error" *ngIf="f['email'].touched && f['email'].invalid">
+            Enter a valid email.
+          </small>
+        </div>
+      </div>
+
+      <div class="field field-card wash-blue">
+        <label>Phone</label>
+        <input formControlName="phone" />
+      </div>
+
+      <div class="field field-card wash-indigo">
+        <label>Skills</label>
+        <input formControlName="skills" placeholder="Comma separated" />
+      </div>
+
+      <div class="field field-card strong-wash wash-cyan">
+        <label>Experience Summary</label>
+        <textarea formControlName="experienceSummary" rows="5"></textarea>
+      </div>
+
+      <div class="form-row">
+        <div class="field field-card tone-card wash-blue">
+          <label>Preferred Tone</label>
+          <select formControlName="preferredTone">
+            <option *ngFor="let t of tones" [value]="t">{{ t }}</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="save-btn">
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M17 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10Zm-7 2v4h4V5h-4Zm2 14a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" />
+              </svg>
+            </span>
+            Save Profile
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>

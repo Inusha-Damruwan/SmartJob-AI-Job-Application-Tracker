@@ -1,0 +1,41 @@
+<section class="cover-letter-form">
+  <h3>Cover Letter Generator</h3>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="row">
+      <div class="field">
+        <label>Company Name</label>
+        <input formControlName="companyName" />
+      </div>
+      <div class="field">
+        <label>Job Title</label>
+        <input formControlName="jobTitle" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label>Job Description</label>
+      <textarea formControlName="jobDescription" rows="4"></textarea>
+    </div>
+
+    <div class="field">
+      <label>Skills (comma separated)</label>
+      <input formControlName="skills" />
+    </div>
+
+    <div class="field inline">
+      <label>Tone</label>
+      <select formControlName="tone">
+        <option *ngFor="let t of tones" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+
+    <div class="actions">
+      <button type="submit">Generate</button>
+    </div>
+  </form>
+
+  <div class="preview-area" *ngIf="generatedLetter">
+    <app-cover-letter-preview [coverLetter]="generatedLetter"></app-cover-letter-preview>
+  </div>
+</section>

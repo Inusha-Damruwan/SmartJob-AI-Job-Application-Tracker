@@ -1,0 +1,24 @@
+<section class="cover-letter-preview">
+  <div *ngIf="coverLetter; else empty">
+    <h3>Cover Letter Preview</h3>
+
+    <div class="meta">
+      <div><strong>Company:</strong> {{ coverLetter.companyName }}</div>
+      <div><strong>Job Title:</strong> {{ coverLetter.jobTitle }}</div>
+      <div><strong>Tone:</strong> {{ coverLetter.tone }}</div>
+    </div>
+
+    <div class="content">
+      <pre>{{ coverLetter.content }}</pre>
+    </div>
+
+    <div class="actions">
+      <button (click)="copy()">Copy</button>
+      <button (click)="download()">Download</button>
+    </div>
+  </div>
+
+  <ng-template #empty>
+    <div class="empty">No cover letter to preview.</div>
+  </ng-template>
+</section>

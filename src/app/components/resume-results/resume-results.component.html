@@ -1,0 +1,81 @@
+@if (result; as analysis) {
+  <section class="resume-results">
+    <h3>Analysis Results</h3>
+
+    <div class="results-grid">
+      <div class="card score-card">
+        <h4>Match Score</h4>
+        <p class="score">{{ analysis.matchScore }}%</p>
+      </div>
+
+      <div class="card">
+        <h4>AI Summary</h4>
+        <p>{{ analysis.aiSummary || 'No summary available yet.' }}</p>
+      </div>
+
+      <div class="card">
+        <h4>Strengths</h4>
+        @if (analysis.strengths.length) {
+          <ul>
+            @for (strength of analysis.strengths; track strength.title + strength.evidence) {
+              <li>
+                <strong>{{ strength.title }}:</strong> {{ strength.evidence }}
+              </li>
+            }
+          </ul>
+        } @else {
+          <p>No strengths identified.</p>
+        }
+      </div>
+
+      <div class="card">
+        <h4>Missing Skills</h4>
+        @if (analysis.missingSkills.length) {
+          <ul>
+            @for (missingSkill of analysis.missingSkills; track missingSkill.skill + missingSkill.reason) {
+              <li>
+                <strong>{{ missingSkill.skill }}:</strong> {{ missingSkill.reason }}
+              </li>
+            }
+          </ul>
+        } @else {
+          <p>No missing skills identified.</p>
+        }
+      </div>
+
+      <div class="card">
+        <h4>Recommendations</h4>
+        @if (analysis.recommendations.length) {
+          <ul>
+            @for (recommendation of analysis.recommendations; track recommendation) {
+              <li>{{ recommendation }}</li>
+            }
+          </ul>
+        } @else {
+          <p>No recommendations available.</p>
+        }
+      </div>
+
+      <div class="card">
+        <h4>Improvement Suggestions</h4>
+        @if (analysis.improvementSuggestions.length) {
+          <ul>
+            @for (suggestion of analysis.improvementSuggestions; track suggestion) {
+              <li>{{ suggestion }}</li>
+            }
+          </ul>
+        } @else {
+          <p>No improvement suggestions available.</p>
+        }
+      </div>
+
+      <div class="card">
+        <h4>Analysis Metadata</h4>
+        <ul>
+          <li><strong>Source:</strong> {{ analysis.source }}</li>
+          <li><strong>Used Fallback:</strong> {{ analysis.usedFallback ? 'Yes' : 'No' }}</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+}

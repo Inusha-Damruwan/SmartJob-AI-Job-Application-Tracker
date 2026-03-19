@@ -1,0 +1,191 @@
+<div class="dashboard">
+  <div class="dashboard-header-wrap">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Overview</p>
+        <h2>Job Tracker Dashboard</h2>
+        <p class="subtitle">Track your pipeline at a glance with clean, real-time status summaries.</p>
+      </div>
+      <a class="quick-add-btn" routerLink="/add-job">+ Quick Add Job</a>
+    </header>
+  </div>
+
+  <div class="layout-grid">
+    <article class="widget insights-widget" *ngIf="loading">
+      <div class="widget-head">
+        <h3>Loading Dashboard</h3>
+      </div>
+      <p class="insight-text">Fetching your latest pipeline metrics...</p>
+    </article>
+
+    <article class="widget insights-widget" *ngIf="!loading && errorMessage">
+      <div class="widget-head">
+        <h3>Dashboard Unavailable</h3>
+      </div>
+      <p class="insight-text">{{ errorMessage }}</p>
+    </article>
+
+    <article class="widget chart-widget pipeline-distribution">
+      <div class="widget-head">
+        <h3 class="pipeline-title">
+          <span class="pipeline-title-icon" aria-hidden="true">📈</span>
+          <span>Pipeline Distribution</span>
+        </h3>
+      </div>
+
+      <div class="pipeline-layout">
+        <aside class="pipeline-side metrics-panel" aria-label="Pipeline metrics">
+          <div class="metric-item total-metric">
+            <div class="metric-label-wrap">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span class="metric-icon" aria-hidden="true">🧾</span>
+              <span class="metric-label">Total Jobs</span>
+            </div>
+            <strong class="metric-value">{{ totalJobs }}</strong>
+          </div>
+
+          <div class="metric-item">
+            <div class="metric-label-wrap">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span class="metric-icon" aria-hidden="true">💾</span>
+              <span class="metric-label">Saved</span>
+            </div>
+            <strong class="metric-value">{{ saved }}</strong>
+          </div>
+
+          <div class="metric-item applied-metric">
+            <div class="metric-label-wrap">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span class="metric-icon" aria-hidden="true">📨</span>
+              <span class="metric-label">Applied</span>
+            </div>
+            <strong class="metric-value">{{ applied }}</strong>
+          </div>
+
+          <div class="metric-item interview-metric">
+            <div class="metric-label-wrap">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span class="metric-icon" aria-hidden="true">🎯</span>
+              <span class="metric-label">Interviews</span>
+            </div>
+            <strong class="metric-value">{{ interview }}</strong>
+          </div>
+
+          <div class="metric-item rejected-metric">
+            <div class="metric-label-wrap">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span class="metric-icon" aria-hidden="true">⛔</span>
+              <span class="metric-label">Rejected</span>
+            </div>
+            <strong class="metric-value">{{ rejected }}</strong>
+          </div>
+
+          <div class="metric-item offer-metric">
+            <div class="metric-label-wrap">
+              <span class="metric-dot" aria-hidden="true"></span>
+              <span class="metric-icon" aria-hidden="true">🏆</span>
+              <span class="metric-label">Offers</span>
+            </div>
+            <strong class="metric-value">{{ offer }}</strong>
+          </div>
+        </aside>
+
+        <div class="chart-center">
+          <div class="chart-container">
+            <div class="chart-glow" aria-hidden="true"></div>
+            <canvas #statusChart></canvas>
+
+            <div class="chart-overlay" *ngIf="loading">
+              <span>Loading chart...</span>
+            </div>
+
+            <div class="chart-overlay chart-overlay-error" *ngIf="!loading && errorMessage">
+              <span>{{ errorMessage }}</span>
+            </div>
+
+            <div class="chart-empty-state" *ngIf="!loading && !errorMessage && noPipelineData">
+              <span>No pipeline data yet</span>
+            </div>
+          </div>
+        </div>
+        <aside class="pipeline-side insights-panel" aria-label="Pipeline insights">
+          <div class="insight-card">
+            <p class="insight-kicker">
+              <span class="insight-kicker-icon" aria-hidden="true">📌</span>
+              <span>Stage Trend</span>
+            </p>
+            <p class="insight-copy">{{ stageTrendText }}</p>
+          </div>
+
+          <div class="insight-card">
+            <p class="insight-kicker">
+              <span class="insight-kicker-icon" aria-hidden="true">📈</span>
+              <span>Conversion Rate</span>
+            </p>
+            <p class="insight-copy">{{ conversionRate | number:'1.0-0' }}% of jobs converted to offers.</p>
+          </div>
+
+          <div class="insight-card">
+            <p class="insight-kicker">
+              <span class="insight-kicker-icon" aria-hidden="true">🗓️</span>
+              <span>This Week</span>
+            </p>
+            <p class="insight-copy">{{ weeklyInterviews }} interviews currently scheduled.</p>
+          </div>
+        </aside>
+      </div>
+    </article>
+
+    <article class="widget goal-widget" *ngIf="!loading && !errorMessage">
+      <div class="widget-head">
+        <h3>🎯 Application Goal</h3>
+        <span>{{ goalProgress }}%</span>
+      </div>
+      <p class="widget-subtext">Target: {{ goalTarget }} applications</p>
+      <div class="progress-track" role="progressbar" [attr.aria-valuenow]="goalProgress" aria-valuemin="0"
+        aria-valuemax="100">
+        <div class="progress-fill" [style.width.%]="goalProgress"></div>
+      </div>
+      <p class="muted">{{ goalCompleted }} of {{ goalTarget }} completed</p>
+    </article>
+
+    <article class="widget activity-widget" *ngIf="!loading && !errorMessage">
+      <div class="widget-head">
+        <h3>🧭 Recent Activity</h3>
+      </div>
+      <ul class="list" *ngIf="recentActivities.length > 0; else emptyActivity">
+        <li *ngFor="let activity of recentActivities">
+          <strong>{{ activity.title }}</strong>
+          <span>{{ activity.subtitle }}</span>
+          <small>{{ activity.date | date:'mediumDate' }} - {{ activity.status }}</small>
+        </li>
+      </ul>
+      <ng-template #emptyActivity>
+        <p class="insight-text">No recent updates. Add a job to get started.</p>
+      </ng-template>
+    </article>
+
+    <article class="widget interviews-widget" *ngIf="!loading && !errorMessage">
+      <div class="widget-head">
+        <h3>📅 Upcoming Interviews</h3>
+      </div>
+      <ul class="list" *ngIf="upcomingInterviews.length > 0; else emptyInterviews">
+        <li *ngFor="let item of upcomingInterviews">
+          <strong>{{ item.company }}</strong>
+          <span>{{ item.role }}</span>
+          <small>{{ item.date | date:'mediumDate' }}</small>
+        </li>
+      </ul>
+      <ng-template #emptyInterviews>
+        <p class="insight-text">No interview rounds scheduled yet.</p>
+      </ng-template>
+    </article>
+
+    <article class="widget insights-widget" *ngIf="!loading && !errorMessage">
+      <div class="widget-head">
+        <h3>💡 Insights</h3>
+      </div>
+      <p class="insight-text">{{ insights }}</p>
+    </article>
+  </div>
+</div>

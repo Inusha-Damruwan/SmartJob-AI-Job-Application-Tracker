@@ -1,0 +1,137 @@
+<section class="ai-cover-letter-page">
+  <div class="background-blob blob-indigo" aria-hidden="true"></div>
+  <div class="background-blob blob-cyan" aria-hidden="true"></div>
+  <div class="background-blob blob-blue" aria-hidden="true"></div>
+
+  <div class="ai-cover-letter-shell">
+    <header class="hero-header">
+      <span class="hero-accent" aria-hidden="true"></span>
+      <p class="eyebrow">AI WRITING ASSISTANT</p>
+      <h2>AI Cover Letter Generator</h2>
+      <p class="subtitle">Generate a tailored cover letter using the job role, description, and your skills.</p>
+    </header>
+
+    <form class="generator-form" [formGroup]="form" (ngSubmit)="generate()" novalidate>
+      <section class="section-card wash-indigo form-intro-card">
+        <div class="section-heading">
+          <h3>Role Details</h3>
+          <p>Give the assistant context about your target position and company.</p>
+        </div>
+
+        <div class="form-grid two-col">
+          <div class="field">
+            <label for="companyName">Company Name</label>
+            <input id="companyName" formControlName="companyName" placeholder="e.g., Acme Technologies" />
+            <small class="error" *ngIf="f['companyName'].touched && f['companyName'].invalid">
+              Company required.
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="jobTitle">Job Title</label>
+            <input id="jobTitle" formControlName="jobTitle" placeholder="e.g., Frontend Engineer" />
+            <small class="error" *ngIf="f['jobTitle'].touched && f['jobTitle'].invalid">
+              Job title required.
+            </small>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-card wash-blue textarea-section">
+        <div class="section-heading">
+          <h3>Job Description</h3>
+          <p>Paste responsibilities and requirements to help produce a high-match letter.</p>
+        </div>
+
+        <div class="field">
+          <label for="jobDescription">Description</label>
+          <textarea
+            id="jobDescription"
+            formControlName="jobDescription"
+            rows="8"
+            placeholder="Paste key responsibilities, requirements, and expectations from the job posting..."
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="section-card wash-cyan skills-section">
+        <div class="section-heading">
+          <h3>Skill Highlights</h3>
+          <p>Use targeted keywords that reflect your strengths.</p>
+        </div>
+
+        <div class="field">
+          <label for="userSkills">Your Skills</label>
+          <input
+            id="userSkills"
+            formControlName="userSkills"
+            placeholder="e.g., Angular, TypeScript, REST APIs, Unit Testing"
+          />
+          <p class="helper">Use commas to separate skills for better targeting.</p>
+        </div>
+      </section>
+
+      <section class="section-card wash-indigo footer-card">
+        <div class="form-grid actions-row">
+          <div class="field tone-field">
+            <label for="tone">Tone</label>
+            <select id="tone" formControlName="tone">
+              <option *ngFor="let t of tones" [value]="t">{{ t }}</option>
+            </select>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="generate-btn">
+              <span class="btn-pulse" aria-hidden="true"></span>
+              <span class="btn-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img" focusable="false">
+                  <path d="M12 3a1 1 0 0 1 1 1v3.1a5 5 0 0 1 3.9 3.9H20a1 1 0 1 1 0 2h-3.1a5 5 0 0 1-3.9 3.9V20a1 1 0 1 1-2 0v-3.1a5 5 0 0 1-3.9-3.9H4a1 1 0 1 1 0-2h3.1a5 5 0 0 1 3.9-3.9V4a1 1 0 0 1 1-1Zm0 6a3 3 0 1 0 .001 6.001A3 3 0 0 0 12 9Z" />
+                </svg>
+              </span>
+              Generate Cover Letter
+            </button>
+          </div>
+        </div>
+      </section>
+    </form>
+
+    <section class="results-section" aria-live="polite">
+      <div class="results-header">
+        <h3>Generated Output</h3>
+        <p>Polished content tailored to the role and tone you selected.</p>
+      </div>
+
+      <div class="results-empty" *ngIf="!generated">
+        <div class="state-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" role="img" focusable="false">
+            <path d="M4 5a2 2 0 0 1 2-2h8l6 6v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5Zm9 0v5h5" />
+          </svg>
+        </div>
+        <h4>No Cover Letter Yet</h4>
+        <p>Fill the form and click Generate to preview your AI-crafted letter.</p>
+      </div>
+
+      <div class="results-card" *ngIf="generated">
+        <div class="result-meta">
+          <span class="meta-pill">AI Generated</span>
+          <span class="meta-pill">Tone: {{ form.value.tone }}</span>
+        </div>
+
+        <div *ngIf="!editing" class="letter">
+          <pre>{{ generated }}</pre>
+        </div>
+
+        <div *ngIf="editing" class="editor">
+          <textarea [(ngModel)]="generated" [ngModelOptions]="{ standalone: true }" rows="14"></textarea>
+        </div>
+
+        <div class="preview-actions">
+          <button type="button" (click)="enableEdit()">Edit</button>
+          <button type="button" (click)="copyToClipboard()">Copy</button>
+          <button type="button" (click)="generate()">Regenerate</button>
+          <button type="button" (click)="download()">Download</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>

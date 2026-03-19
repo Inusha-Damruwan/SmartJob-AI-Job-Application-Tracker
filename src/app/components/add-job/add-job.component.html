@@ -1,0 +1,102 @@
+<section class="add-job-page">
+  <div class="bg-orb orb-left" aria-hidden="true"></div>
+  <div class="bg-orb orb-right" aria-hidden="true"></div>
+  <div class="bg-orb orb-bottom" aria-hidden="true"></div>
+  <span class="light-particle p1" aria-hidden="true"></span>
+  <span class="light-particle p2" aria-hidden="true"></span>
+  <span class="light-particle p3" aria-hidden="true"></span>
+
+  <div class="form-shell">
+    <article class="form-card">
+      <header class="form-header">
+        <div class="header-panel">
+          <span class="accent-line" aria-hidden="true"></span>
+          <p class="eyebrow"><span class="eyebrow-icon" aria-hidden="true">💼</span><span>Opportunity Tracker</span></p>
+          <h1><span>Add Job</span></h1>
+          <p class="subtitle">Track a new opportunity with all important details.</p>
+        </div>
+      </header>
+
+      <div class="form-section">
+        <form class="job-form" [formGroup]="jobForm" (ngSubmit)="onSubmit()" novalidate>
+          <div class="form-grid">
+          <div class="field">
+            <label for="companyName">Company Name</label>
+            <input id="companyName" type="text" formControlName="companyName" placeholder="Acme Inc." [class.is-invalid]="f['companyName'].touched && f['companyName'].invalid">
+            <small class="helper">Organization you are applying to.</small>
+            <small class="error" *ngIf="f['companyName'].touched && f['companyName'].invalid">
+              <span *ngIf="f['companyName'].errors?.['required']">Company name is required.</span>
+              <span *ngIf="f['companyName'].errors?.['maxlength']">Maximum 100 characters.</span>
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="jobTitle">Job Title</label>
+            <input id="jobTitle" type="text" formControlName="jobTitle" placeholder="Frontend Engineer" [class.is-invalid]="f['jobTitle'].touched && f['jobTitle'].invalid">
+            <small class="helper">Use the exact title from the listing.</small>
+            <small class="error" *ngIf="f['jobTitle'].touched && f['jobTitle'].invalid">
+              <span *ngIf="f['jobTitle'].errors?.['required']">Job title is required.</span>
+              <span *ngIf="f['jobTitle'].errors?.['maxlength']">Maximum 100 characters.</span>
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="location">Location</label>
+            <input id="location" type="text" formControlName="location" placeholder="Remote / Colombo" [class.is-invalid]="f['location'].touched && f['location'].invalid">
+            <small class="error" *ngIf="f['location'].touched && f['location'].invalid">
+              <span *ngIf="f['location'].errors?.['maxlength']">Maximum 100 characters.</span>
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="applicationLink">Application Link</label>
+            <input id="applicationLink" type="url" formControlName="applicationLink" placeholder="https://company.com/careers/role" [class.is-invalid]="f['applicationLink'].touched && f['applicationLink'].invalid">
+            <small class="helper">Paste the direct URL to the job post.</small>
+            <small class="error" *ngIf="f['applicationLink'].touched && f['applicationLink'].invalid">
+              <span *ngIf="f['applicationLink'].errors?.['pattern']">Please enter a valid URL (http:// or https://).</span>
+              <span *ngIf="f['applicationLink'].errors?.['maxlength']">Maximum 1024 characters.</span>
+            </small>
+          </div>
+
+          <div class="field">
+            <label for="status">Status</label>
+            <select id="status" formControlName="status">
+              <option *ngFor="let status of statusOptions" [value]="status">{{ status }}</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="appliedDate">Applied Date</label>
+            <input id="appliedDate" type="date" formControlName="appliedDate" [max]="todayDate">
+          </div>
+
+          <div class="field field-deadline full-width">
+            <label for="deadline">Deadline</label>
+            <input id="deadline" type="date" formControlName="deadline" [min]="todayDate" [class.is-invalid]="f['deadline'].touched && (f['deadline'].invalid || jobForm.errors?.['dateRange'])">
+            <small class="helper">Set a reminder to follow up before this date.</small>
+            <small class="error" *ngIf="jobForm.touched && jobForm.errors?.['dateRange']">Deadline should be after Applied Date.</small>
+          </div>
+
+          <div class="field field-notes full-width">
+            <label for="notes">Notes</label>
+            <textarea id="notes" rows="6" formControlName="notes" placeholder="Add interview reminders, contact info, or preparation notes..." [class.is-invalid]="f['notes'].touched && f['notes'].invalid"></textarea>
+            <small class="error" *ngIf="f['notes'].touched && f['notes'].invalid">
+              <span *ngIf="f['notes'].errors?.['maxlength']">Maximum 2000 characters.</span>
+            </small>
+          </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="save-btn" type="submit" [disabled]="jobForm.invalid || isSubmitting" [class.loading]="isSubmitting">
+              <span class="btn-icon" aria-hidden="true">+</span>
+              <span>{{ isSubmitting ? 'Saving...' : 'Save Job' }}</span>
+            </button>
+          </div>
+
+          <div class="success-message" *ngIf="showSuccess" @fadeSlide>✨ Job opportunity saved successfully!</div>
+          <div class="error-message" *ngIf="showError" @fadeSlide>❌ {{ errorMessage }}</div>
+        </form>
+      </div>
+    </article>
+  </div>
+</section>

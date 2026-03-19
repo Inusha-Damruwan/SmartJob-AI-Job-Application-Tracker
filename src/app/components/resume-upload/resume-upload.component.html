@@ -1,0 +1,17 @@
+<section class="resume-upload">
+  <h3>Upload Resume</h3>
+
+  <label class="upload-box">
+    <input
+      type="file"
+      accept=".pdf,.doc,.docx"
+      (change)="onFileChange($event)"
+    />
+    <span>Choose Resume File</span>
+  </label>
+
+ <p class="file-name" *ngIf="selectedFile">
+  Selected File: {{ selectedFile.name }}
+</p>
+
+</section>

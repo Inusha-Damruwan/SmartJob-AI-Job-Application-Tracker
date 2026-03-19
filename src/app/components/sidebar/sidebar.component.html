@@ -1,0 +1,68 @@
+<nav class="sidebar" aria-label="Main navigation">
+  <ul class="sidebar-menu">
+    <li>
+      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="menu-item">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M3 13h4v8H3v-8zm7-10h4v18h-4V3zm7 6h4v12h-4V9z"/></svg>
+        </span>
+        <span>Dashboard</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/add-job" routerLinkActive="active" class="menu-item">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M19 11h-6V5h-2v6H5v2h6v6h2v-6h6v-2z"/></svg>
+        </span>
+        <span>Add Job</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/job-tracking" routerLinkActive="active" class="menu-item">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M9 3h6l1 2h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h3l1-2zm0 7v2h6v-2H9zm0 4v2h6v-2H9z"/></svg>
+        </span>
+        <span>Job Tracking</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/resume-analyzer" routerLinkActive="active" class="menu-item">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M6 2h8l4 4v16H6V2zm7 1.5V7h3.5L13 3.5zM8 11v2h8v-2H8zm0 4v2h8v-2H8z"/></svg>
+        </span>
+        <span>Resume Analyzer</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/ai-cover-letter" routerLinkActive="active" class="menu-item">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="m12 2 1.8 4.7L18.5 8l-4.7 1.3L12 14l-1.8-4.7L5.5 8l4.7-1.3L12 2zm7 10 1 2.6L22.6 16 20 16.7 19 19.3 18 16.7 15.4 16l2.6-.7 1-2.6zM6 14l1 2.6L9.6 18 7 18.7 6 21.3 5 18.7 2.4 18l2.6-.7L6 14z"/></svg>
+        </span>
+        <span>AI Cover Letter</span>
+      </a>
+    </li>
+
+    <li>
+      <a routerLink="/profile" routerLinkActive="active" class="menu-item">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-4.4 0-8 2.2-8 5v3h16v-3c0-2.8-3.6-5-8-5z"/></svg>
+        </span>
+        <span>Profile</span>
+      </a>
+    </li>
+  </ul>
+
+  <div class="sidebar-bottom">
+    <button type="button" class="menu-item logout-btn" (click)="logout()">
+      <span class="icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M10 17v-2h4V9h-4V7h4a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2h-4Zm-1 3a2 2 0 0 1-2-2v-3H3v-2h4V10a2 2 0 0 1 2-2h2v2H9v8h2v2H9Zm11.59-8L18 9.41 19.41 8 24 12.59 19.41 17 18 15.59 20.59 13H12v-2h8.59Z"/>
+        </svg>
+      </span>
+      <span>Logout</span>
+    </button>
+  </div>
+</nav>

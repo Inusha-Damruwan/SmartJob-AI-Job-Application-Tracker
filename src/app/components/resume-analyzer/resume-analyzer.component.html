@@ -1,0 +1,197 @@
+<section class="resume-analyzer-page">
+  <div class="background-blob blob-one" aria-hidden="true"></div>
+  <div class="background-blob blob-two" aria-hidden="true"></div>
+
+  <div class="analyzer-shell">
+    <div class="hero-header-wrapper">
+      <header class="hero-header">
+        <span class="hero-accent" aria-hidden="true"></span>
+        <p class="eyebrow">AI Resume Review</p>
+        <h1 class="title">Resume Analyzer</h1>
+        <p class="subtitle">
+          Upload your resume and compare it against the job description to get AI-powered insights and improvement suggestions.
+        </p>
+      </header>
+    </div>
+
+    <form class="analyzer-form" [formGroup]="analyzerForm" (ngSubmit)="analyzeResume()" novalidate>
+      <section class="form-section upload-section">
+        <div class="section-label">
+          <h3>Resume Upload</h3>
+          <p>Drop your document here or select from your device</p>
+        </div>
+
+        <label
+          class="premium-upload-zone"
+          [class.is-drag-active]="isDragActive"
+          for="resumeFile"
+          (dragover)="onDragOver($event)"
+          (dragleave)="onDragLeave($event)"
+          (drop)="onDrop($event)"
+        >
+          <input
+            id="resumeFile"
+            type="file"
+            accept=".pdf,.doc,.docx"
+            (change)="onFileChange($event)"
+            aria-label="Resume file input"
+          />
+
+          <span class="upload-icon-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor">
+              <path d="M6.5 19A4.5 4.5 0 0 1 6 10.03 6 6 0 0 1 17.68 8.5 4 4 0 1 1 18 19H6.5Zm5.5-10.5-3.5 3.5h2.25V16h2.5v-4h2.25L12 8.5Z"/>
+            </svg>
+          </span>
+
+          <div class="upload-content">
+            <p class="upload-title">Drag and drop your resume here</p>
+            <p class="upload-hint">PDF, DOC, or DOCX (max 10MB)</p>
+            <button type="button" class="upload-chip-btn">
+              Choose File
+            </button>
+          </div>
+        </label>
+
+        <div class="file-pill-container" *ngIf="selectedFileName">
+          <span class="file-success-dot" aria-hidden="true"></span>
+          <span class="file-name">{{ selectedFileName }}</span>
+          <button type="button" class="file-clear-btn" (click)="reset()" aria-label="Clear file">×</button>
+        </div>
+      </section>
+
+      <section class="form-section description-section">
+        <div class="section-label">
+          <h3>Job Description</h3>
+          <p>Paste the complete role description for best results</p>
+        </div>
+
+        <label for="jobDescription" class="field-label">Target Role Description</label>
+        <textarea
+          id="jobDescription"
+          rows="8"
+          formControlName="jobDescription"
+          placeholder="Responsibilities, required skills, preferred qualifications..."
+          aria-label="Job description textarea"
+        ></textarea>
+
+        <p class="field-error" *ngIf="f['jobDescription'].touched && f['jobDescription'].errors?.['required']">
+          Job description is required
+        </p>
+      </section>
+
+      <div class="action-buttons">
+        <button type="button" class="btn btn-secondary" (click)="reset()">Reset</button>
+        <button type="submit" class="btn btn-primary" [disabled]="isAnalyzing">
+          <span>{{ !isAnalyzing ? 'Analyze Resume' : getAnalysisButtonText() }}</span>
+        </button>
+      </div>
+    </form>
+
+    <section class="results-section">
+      <div class="results-header">
+        <h2>Analysis Results</h2>
+        <p>AI-powered insights to improve your resume match</p>
+      </div>
+
+      <div class="results-empty-state" *ngIf="!analysisResult && !isAnalyzing">
+        <h3>No Analysis Yet</h3>
+        <p>Upload your resume, add a job description, and click analyze to view AI insights.</p>
+      </div>
+
+      <div class="results-loading-state" *ngIf="isAnalyzing">
+        <div class="loader-wrapper">
+          <div class="loader-spinner" aria-hidden="true"></div>
+          <p class="loader-text">
+            <span *ngIf="analysisProgress === 'uploading'">Uploading your CV...</span>
+            <span *ngIf="analysisProgress === 'extracting'">Extracting resume content...</span>
+            <span *ngIf="analysisProgress === 'matching'">Analyzing resume match...</span>
+            <span *ngIf="analysisProgress === 'finalizing'">Finalizing analysis...</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="results-grid" *ngIf="analysisResult as result">
+        <ng-container *ngIf="!isAnalyzing">
+        <article class="result-card score-card">
+          <div class="card-header">
+            <h4>Match Score</h4>
+            <span class="score-badge">{{ result.matchScore }}%</span>
+          </div>
+          <div class="score-display">
+            <p class="score-value">{{ result.matchScore }}%</p>
+            <div class="progress-bar">
+              <div class="progress-fill" [style.width.%]="result.matchScore"></div>
+            </div>
+          </div>
+          <p class="card-note">Overall alignment with target job profile</p>
+        </article>
+
+        <article class="result-card summary-card">
+          <div class="card-header">
+            <h4>AI Summary</h4>
+          </div>
+          <p class="summary-text">{{ result.aiSummary }}</p>
+        </article>
+
+        <article class="result-card strengths-card">
+          <div class="card-header">
+            <h4>Your Strengths</h4>
+            <span class="count-badge">{{ result.strengths.length }}</span>
+          </div>
+
+          <div class="evidence-list">
+            <div class="evidence-item evidence-item-success" *ngFor="let item of result.strengths">
+              <div class="evidence-title-row">
+                <span class="chip chip-success">{{ item.title }}</span>
+              </div>
+              <p class="evidence-text">{{ item.evidence }}</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="result-card missing-card">
+          <div class="card-header">
+            <h4>Missing Skills</h4>
+            <span class="count-badge">{{ result.missingSkills.length }}</span>
+          </div>
+
+          <div class="evidence-list">
+            <div class="evidence-item evidence-item-warning" *ngFor="let item of result.missingSkills">
+              <div class="evidence-title-row">
+                <span class="chip chip-warning">{{ item.skill }}</span>
+              </div>
+              <p class="evidence-text">{{ item.reason }}</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="result-card suggestions-card">
+          <div class="card-header">
+            <h4>Recommendations</h4>
+            <span class="count-badge">{{ result.recommendations.length }}</span>
+          </div>
+          <ul class="suggestions-list">
+            <li *ngFor="let suggestion of result.recommendations">
+              <span class="suggestion-bullet">→</span>
+              {{ suggestion }}
+            </li>
+          </ul>
+        </article>
+
+        <article class="result-card suggestions-card">
+          <div class="card-header">
+            <h4>Improvement Suggestions</h4>
+            <span class="count-badge">{{ result.improvementSuggestions.length }}</span>
+          </div>
+          <ul class="suggestions-list">
+            <li *ngFor="let suggestion of result.improvementSuggestions">
+              <span class="suggestion-bullet">✦</span>
+              {{ suggestion }}
+            </li>
+          </ul>
+        </article>
+        </ng-container>
+      </div>
+    </section>
+  </div>
+</section>

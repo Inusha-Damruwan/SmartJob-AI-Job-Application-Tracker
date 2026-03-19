@@ -1,0 +1,169 @@
+<section class="tracking-page">
+  <div class="bg-orb orb-left"></div>
+  <div class="bg-orb orb-right"></div>
+  <div class="bg-orb orb-bottom"></div>
+
+  <div class="tracking-shell">
+    <div class="tracking-card">
+      <div class="header-section">
+        <div class="header-glow" aria-hidden="true"></div>
+
+        <div class="tracking-header">
+          <div class="header-copy">
+            <div class="accent-line"></div>
+            <div class="eyebrow">APPLICATION ANALYTICS</div>
+            <h1>Tracking Overview</h1>
+            <p>Track momentum, prioritize follow-ups, and keep every role in a clear pipeline.</p>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card stat-primary">
+              <span class="stat-label">Visible Roles</span>
+              <strong class="stat-value">{{ filteredJobs.length }}</strong>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Active Pipeline</span>
+              <strong class="stat-value">{{ jobs.length }}</strong>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-label">Interviews</span>
+              <strong class="stat-value">{{ interviewCount }}</strong>
+            </div>
+
+            <div class="stat-card stat-success">
+              <span class="stat-label">Offers</span>
+              <strong class="stat-value">{{ offerCount }}</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="search-box">
+          <span class="search-icon">🔎</span>
+          <div class="search-copy">
+            <small>Search</small>
+            <input
+              type="text"
+              placeholder="Search by company name"
+              [formControl]="search"
+            />
+          </div>
+        </div>
+
+        <div class="filter-box">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter" [formControl]="statusFilter">
+            <option *ngFor="let option of statusOptions" [value]="option">{{ option }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="empty-card" *ngIf="loading">
+        <div class="empty-icon">⏳</div>
+        <h3>Loading jobs...</h3>
+        <p>Fetching your latest applications from the server.</p>
+      </div>
+
+      <div class="empty-card" *ngIf="!loading && !!errorMessage">
+        <div class="empty-icon">⚠️</div>
+        <h3>Unable to load jobs</h3>
+        <p>{{ errorMessage }}</p>
+      </div>
+
+      <div class="table-card" *ngIf="!loading && !errorMessage && filteredJobs.length > 0">
+        <div class="table-head">
+          <span>Company</span>
+          <span>Job Title</span>
+          <span>Status</span>
+          <span>Applied Date</span>
+          <span>Deadline</span>
+          <span>Actions</span>
+        </div>
+
+        <div class="job-row" *ngFor="let job of filteredJobs">
+          <div class="cell company-cell">
+            <strong>{{ job.companyName }}</strong>
+          </div>
+
+          <div class="cell muted-cell">
+            {{ job.jobTitle }}
+          </div>
+
+          <div class="cell">
+            <span class="status-badge" [ngClass]="badgeClass(job.status)">
+              <span class="dot"></span>
+              {{ job.status }}
+            </span>
+          </div>
+
+          <div class="cell muted-cell">
+            {{ job.appliedDate || '—' }}
+          </div>
+
+          <div class="cell muted-cell">
+            {{ job.deadline || '—' }}
+          </div>
+
+          <div class="cell actions-cell">
+            <button type="button" class="action-btn edit-btn" (click)="edit(job)">
+              <span class="btn-icon">✎</span>
+              <span>Edit</span>
+            </button>
+
+            <button type="button" class="action-btn delete-btn" (click)="openDeleteModal(job)">
+              <span class="btn-icon">🗑</span>
+              <span>Delete</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="empty-card" *ngIf="!loading && !errorMessage && filteredJobs.length === 0">
+        <div class="empty-icon">🗂</div>
+        <h3>No job applications found</h3>
+        <p>Try adjusting your search or status filter to see more results.</p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <span class="summary-label">Total Jobs</span>
+          <strong class="summary-value">{{ jobs.length }}</strong>
+        </div>
+
+        <div class="summary-card">
+          <span class="summary-label">Next Deadline</span>
+          <strong class="summary-value">{{ nextDeadlineLabel }}</strong>
+        </div>
+
+        <div class="summary-card summary-highlight">
+          <span class="summary-label">Saved Jobs</span>
+          <strong class="summary-value">{{ savedJobsCount }}</strong>
+        </div>
+      </div>
+
+      <div class="modal-overlay" *ngIf="isDeleteModalOpen" (click)="closeDeleteModal()">
+        <div
+          class="delete-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="deleteModalTitle"
+          (click)="$event.stopPropagation()"
+        >
+          <h3 id="deleteModalTitle">Delete Application</h3>
+          <p>
+            Are you sure you want to delete
+            <strong>{{ pendingDeleteJob?.companyName }}</strong>?
+          </p>
+
+          <div class="modal-actions">
+            <button type="button" class="modal-btn cancel-btn" (click)="closeDeleteModal()">Cancel</button>
+            <button type="button" class="modal-btn confirm-delete-btn" (click)="confirmDelete()">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
